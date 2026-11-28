@@ -175,3 +175,24 @@ Khi đối chiếu giữa mô hình học tăng cường (**DRL Agent**) và b�
 3. **Thời gian xanh tối thiểu (`min_green_violations`)**:
    - Trong giao thông thực tế, đèn xanh một nhánh phải duy trì ít nhất 10–15 giây để đảm bảo an toàn cho xe giải tỏa. Cột này luôn bắt buộc phải bằng **0**.
 
+---
+
+## 5. Báo Cáo Kết Quả Đánh Giá Mới Nhất (Benchmark 1000 Giây Trên Tập Test `TE`)
+
+Dưới đây là kết quả đánh giá thực nghiệm toàn diện trên toàn bộ **6 kịch bản kiểm thử (`TE`)** trong thời gian **1000 giây/kịch bản** (trích xuất từ [outputs/results/comparison_model_vs_fixed_time.csv](file:///c:/Users/Admin/Documents/My_project/BTL_DATH/DRL-Traffic-Signal-Control/outputs/results/comparison_model_vs_fixed_time.csv)):
+
+| Kịch bản | Chờ Model (s) | Chờ Fixed (s) | Cải thiện chờ (%) | Tổn thất Model (s) | Tổn thất Fixed (s) | Giảm tổn thất (%) | Hàng đợi Model (xe) | Hàng đợi Fixed (xe) | Thông lượng Model (xe/h) | Thông lượng Fixed (xe/h) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`30_vip_motorcade`** | **7.85** | 16.10 | **+51.25%** | **19.05** | 31.58 | **+39.66%** | 154.42 | 80.42 | 10,706 | 11,686 |
+| **`49_extreme_overload`**| **11.20** | 21.12 | **+46.96%** | **25.52** | 38.54 | **+33.78%** | 249.53 | 215.76 | 16,441 | 18,644 |
+| **`64_flooding_dbp`** | 18.40 | **15.50** | -18.73% | 34.18 | **28.91** | -18.22% | **341.94** | 346.88 | **3,877** | 3,240 *(+19.7%)* |
+| **`68_tet_return`** | **13.30** | 25.11 | **+47.05%** | **26.45** | 43.73 | **+39.51%** | **281.55** | 282.65 | 12,197 | 12,586 |
+| **`77_concert_event`** | **9.85** | 13.53 | **+27.20%** | **20.51** | 26.05 | **+21.27%** | 140.76 | 125.64 | 10,613 | 11,430 |
+| **`80_emergency`** | **22.23** | 28.19 | **+21.16%** | **40.80** | 47.56 | **+14.21%** | **83.64** | 131.63 *(-36.5%)* | 10,465 | 10,840 |
+| **`OVERALL_AVERAGE`** | **13.80** | **19.93** | **+29.15%** | **27.75** | **36.06** | **+21.70%** | **208.64** | **197.16** | **10,717** | **11,404** |
+
+### Điểm nhấn hiệu năng nổi bật ở mốc 1000s:
+1. **Giảm thời gian chờ vượt trội**: Mô hình DQN giảm trung bình **29.15%** thời gian chờ trên toàn bộ các kịch bản test (giảm từ 19.93s xuống 13.80s), cá biệt giảm hơn **51%** ở kịch bản xe ưu tiên (`scenario 30`) và **47%** ở kịch bản quá tải/sau Tết (`scenarios 49 & 68`).
+2. **Giải phóng nút nhanh cho xe khẩn cấp (`scenario 80`)**: Hàng đợi trung bình giảm **36.46%** (từ 131.63 xe xuống 83.64 xe), đồng thời tiết kiệm **16.66% nhiên liệu** và giảm **16.65% lượng khí thải $CO_2$**.
+3. **An toàn điều khiển**: Vi phạm thời gian xanh tối thiểu (`min_green_violations`) đạt **0 lần** trên toàn bộ 6 kịch bản. Độ trễ suy luận trung bình chỉ $\approx 0.77\text{ ms}$/bước.
+

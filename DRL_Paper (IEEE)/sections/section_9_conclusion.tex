@@ -1,1 +1,8 @@
 \section{Conclusion}\label{s:9}
+This study evaluated a standard DQN signal controller against the pre-timed fixed-time baseline at the modeled Ly Thai To roundabout using six held-out, researcher-defined scenarios, each simulated for $1000\,\mathrm{s}$ with seed~42.
+
+\textbf{RQ1:} Averaged across the six scenario-level percentage changes, DQN reduced completed-trip waiting time by 29.2\%, time loss by 21.7\%, and average travel time by 4.1\%. However, the average scenario-level changes in instantaneous queue length and throughput were unfavorable to DQN: queues were 13.6\% higher and throughput was 2.4\% lower. Thus, the controller improved trip-delay measures overall but did not uniformly improve traffic efficiency (Table~\ref{tab:te_primary_results}; Table~\ref{tab:te_step_and_env}).
+
+\textbf{RQ2:} The effects varied by scenario. DQN increased throughput by 19.7\% in the flooding case and reduced mean queue length by 36.5\% in the emergency case, but its delay outcomes were not better in every scenario. Across the test set, average fuel use and $\mathrm{CO}_2$ emissions were 2.6\% lower, whereas $\mathrm{NO}_x$ emissions were 1.2\% higher. The controller recorded no minimum-green violations over the evaluated steps; mean and worst-case inference latencies were $0.77\,\mathrm{ms}$ and $1.23\,\mathrm{ms}$, respectively, well below the $5\,\mathrm{s}$ decision interval (Table~\ref{tab:te_step_and_env}).
+
+Taken together, these results show promise for standard DQN in this simulated setting, but do not establish real-world effectiveness: the evaluation uses one seed and researcher-defined scenarios, and the model cannot capture all field conditions. Future evaluation should use observed traffic data, multiple seeds, and stronger tuned baselines.

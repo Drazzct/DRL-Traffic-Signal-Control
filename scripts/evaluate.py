@@ -473,6 +473,7 @@ def evaluate_simulation(args: argparse.Namespace) -> None:
                 scenario_id=scenario_id,
                 seed=ep_seed,
                 episodes=1,
+                max_steps=None,
                 step_metrics_collector=scen_step_records if args.plot_steps else None,
                 episode_index_offset=ep,
             )
@@ -526,6 +527,7 @@ def evaluate_simulation(args: argparse.Namespace) -> None:
                     scenario_id=scenario_id,
                     seed=base_ep_seed,
                     episodes=1,
+                    max_steps=None,
                     step_metrics_collector=scen_step_records if args.plot_steps else None,
                     episode_index_offset=ep,
                 )

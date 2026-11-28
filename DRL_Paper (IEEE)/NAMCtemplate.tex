@@ -1,5 +1,6 @@
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
+\usepackage{url}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
 \usepackage{graphicx}
@@ -14,30 +15,29 @@
 
 \title{Adaptive Traffic Signal Control Using Deep Reinforcement Learning in Microscopic Simulation for Mixed Traffic}
 
-\author{
-\IEEEauthorblockN{Nguyen Anh-Khoa}
-\IEEEauthorblockA{\textit{Faculty of Computer Science and Engineering}\\
-Ho Chi Minh City University of Technology (HCMUT), VNU-HCM\\
-Ho Chi Minh City, Vietnam\\
-khoa.nguyentcl03@hcmut.edu.vn}
-\and
-\IEEEauthorblockN{Nguyen Hao-Thien}
-\IEEEauthorblockA{\textit{Faculty of Computer Science and Engineering}\\
-Ho Chi Minh City University of Technology (HCMUT), VNU-HCM\\
-Ho Chi Minh City, Vietnam\\
-thien.nguyen1105@hcmut.edu.vn}
-\and
-\IEEEauthorblockN{Hoang Tien-Dat}
-\IEEEauthorblockA{\textit{Faculty of Computer Science and Engineering}\\
-Ho Chi Minh City University of Technology (HCMUT), VNU-HCM\\
-Ho Chi Minh City, Vietnam\\
-dat.hoangtechnova@hcmut.edu.vn}
-}
+\author{\IEEEauthorblockN{Nguyen Anh Khoa}
+  \IEEEauthorblockA{\textit{Ho Chi Minh City University}\\ \textit{of Technology (HCMUT), VNU-HCM}\\
+    Ho Chi Minh City, Vietnam\\
+    khoa.nguyentcl03@hcmut.edu.vn}
+  \and
+  \IEEEauthorblockN{Nguyen Hao Thien}
+  \IEEEauthorblockA{\textit{Ho Chi Minh City University}\\ \textit{of Technology (HCMUT), VNU-HCM}\\
+    Ho Chi Minh City, Vietnam\\
+    thien.nguyen1105@hcmut.edu.vn}
+  \and
+  \IEEEauthorblockN{Hoang Tien Dat}
+  \IEEEauthorblockA{\textit{Ho Chi Minh City University}\\ \textit{of Technology (HCMUT), VNU-HCM}\\
+    Ho Chi Minh City, Vietnam\\
+    dat.hoangtechnova@hcmut.edu.vn}
+    \IEEEauthorblockN{Quan Thanh Tho}
+  \IEEEauthorblockA{\textit{Ho Chi Minh City University}\\ \textit{of Technology (HCMUT), VNU-HCM}\\
+    Ho Chi Minh City, Vietnam\\
+    qttho@hcmut.edu.vn}}
 
 \maketitle
 
 \begin{abstract}
-Abstract pending final results and evaluation details.
+Adaptive traffic signal control in mixed traffic must respond to changing demand while respecting signal-clearance constraints. This study evaluates a standard Deep Q-Network (DQN) controller for the modeled Ly Thai To roundabout in Ho Chi Minh City using microscopic SUMO simulation. The state represents approach density and class-specific queues, circulatory-segment speeds, the active signal configuration, and elapsed green time; the agent selects among 31 nonempty configurations subject to minimum-green and clearance rules. We compare DQN with a pre-timed fixed-time controller on six held-out, researcher-defined test scenarios, each simulated for $1000\,\mathrm{s}$ with seed 42. Across these cases, DQN reduces completed-trip mean waiting time by 29.2\%, time loss by 21.7\%, and mean travel time by 4.1\%. It also achieves 19.7\% higher throughput in the flooding scenario and 36.5\% lower mean queue length in the emergency scenario. These gains are not uniform: average throughput is 2.4\% lower and instantaneous queue length 13.6\% higher under DQN, while mean inference latency is $0.77\,\mathrm{ms}$ and no minimum-green violations occur. The results indicate potential in simulation; validation is limited by one seed, designed scenarios, and model fidelity.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -54,13 +54,16 @@ adaptive traffic signal control, deep reinforcement learning, mixed traffic, mic
 \input{sections/section_8_limitations_future_work.tex}
 \input{sections/section_9_conclusion.tex}
 
+\appendix
+\input{sections/appendix.tex}
+
 \section*{Author Contributions}
 All authors (F.A., S.A. and T.A.) have contributed as follows: Methodology, S.A.; formal analysis, F.A., S.A and T.A.; software, F.A. and T.A.; validation, F.A. and T.A.; writing--original draft preparation, F.A.; writing--review and editing, S.A.. and T.A.; visualization, F.A. and T.A. All authors have read and agreed to the published version of the manuscript.
 
 \section*{Conflicts of Interest}
 The authors declare no conflicts of interest.
 
-\nocite{*}
+% \nocite{*}
 \bibliographystyle{IEEEtran}
 \bibliography{ref}
 

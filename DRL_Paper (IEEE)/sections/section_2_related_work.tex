@@ -1,2 +1,22 @@
+
 \section{Related Works}\label{s:2}
-Sample text
+
+\subsection{Deep Reinforcement Learning for Adaptive Traffic Signal Control}
+
+Reinforcement learning (RL) has gained considerable attention as an alternative to conventional traffic signal control due to its ability to learn adaptive policies through interaction with traffic environments. Deep reinforcement learning (DRL) extends this approach by employing neural networks to handle complex traffic state representations. Existing surveys highlight its applications in both isolated intersections and traffic networks, while identifying challenges related to state representation, reward design, and generalization \cite{noaeen2022systematic}.
+
+Among value-based methods, Deep Q-Networks (DQN) combine Q-learning with neural network function approximation to estimate the expected return of different control actions \cite{mnih2015human}. Wei et al. demonstrated the applicability of reinforcement learning to intelligent traffic signal control through IntelliLight, using real-world traffic data to evaluate learned control policies \cite{wei2018intellilight}. More recently, Naeem et al. applied standard DQN to an isolated four-way intersection using SUMO, investigating alternative reward formulations based on vehicle waiting time and queue length \cite{naeem2026isolated}. These studies establish DQN as an existing approach to adaptive traffic signal control, while demonstrating the importance of learning objectives and intersection characteristics.
+
+\subsection{Simulation-Based Evaluation and Mixed Traffic Environments}
+
+Microscopic simulation provides a controlled environment for evaluating traffic control strategies under varying demand and vehicle behaviors. SUMO is widely used for this purpose, supporting individual vehicle modeling and external signal control through its Traffic Control Interface (TraCI) \cite{lopez2018sumo}. Mixed traffic, particularly in developing countries, introduces additional challenges due to heterogeneous vehicle compositions and driving behaviors. In Vietnam, Vuong et al. investigated adaptive signal control under mixed traffic conditions in Hanoi using an adaptive neuro-fuzzy inference system (ANFIS) and VISSIM-MATLAB \cite{vuong2021anfis}. Phan et al. subsequently applied Dueling Double DQN (3DQN) to a major urban intersection in Danang City using SUMO, demonstrating the potential of DRL under varying mixed-traffic demands \cite{phan2025danang}.
+
+\subsection{Reinforcement Learning for Roundabout Traffic Signal Control}
+
+Roundabouts introduce additional control complexity through their multiple approaches and interactions between entering and circulating traffic. Rizzo et al. investigated signalized roundabout control using Policy Gradient methods, focusing on congestion management and throughput optimization in an 11-phase configuration \cite{rizzo2019timecritic}. Chen et al. extended this research through a Recurrent PPO framework with LSTM networks at the six-arm Gongguan Roundabout in Taipei, using SUMO to evaluate different traffic demand and incident scenarios \cite{chen2025roundabout}. Similarly, Ağbulut and Karabulut investigated traffic signal optimization at roundabouts using conventional Q-Learning, evaluating waiting time, stopped vehicles, and average speed \cite{agbulut2026roundabout}. These studies establish the applicability of RL to roundabout control, although they employ different learning architectures and intersection configurations.
+
+\subsection{Research Gap}
+
+Existing research has established the potential of DRL for adaptive traffic signal control at both conventional intersections and roundabouts. Standard DQN has been investigated at isolated intersections, while more complex variants such as 3DQN have been applied to Vietnamese urban traffic. Meanwhile, roundabout-specific studies have explored Policy Gradient, recurrent PPO, and conventional Q-Learning approaches \cite{naeem2026isolated,phan2025danang,rizzo2019timecritic,chen2025roundabout,agbulut2026roundabout}.
+
+Nevertheless, the reviewed studies do not directly establish the effectiveness of standard DQN at the Ly Thai To seven-way roundabout in Ho Chi Minh City. Existing research considers different intersection geometries, learning architectures, and traffic environments. This motivates a site-specific evaluation of standard DQN using SUMO to investigate its applicability under the modeled Vietnamese urban traffic conditions. Rather than proposing a new learning architecture, this study contributes an empirical assessment of an established DRL approach in a distinctive multi-arm roundabout configuration.

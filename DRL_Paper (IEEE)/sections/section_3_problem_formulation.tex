@@ -2,23 +2,7 @@
 We formulate the mixed-traffic signal control problem at a multi-leg roundabout as a finite-horizon Markov Decision Process (MDP) defined by the tuple $(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$, where $\mathcal{S}$ is the continuous state space, $\mathcal{A}$ is the discrete action space, $\mathcal{P}: \mathcal{S} \times \mathcal{A} \times \mathcal{S} \rightarrow [0, 1]$ represents the transition probability distribution governed by the microscopic traffic dynamics, $\mathcal{R}: \mathcal{S} \times \mathcal{A} \rightarrow \mathbb{R}$ is the scalar reward function, and $\gamma \in [0, 1)$ is the discount factor.
 
 \subsection{Network and Mixed-Traffic Representation}
-The intersection network consists of $N=6$ inbound approaches and $M$ internal circulatory ring segments. Traffic comprises $C = 5$ vehicle classes: passenger cars, motorcycles, buses, trucks, and emergency vehicles. To represent differences in physical footprint and acceleration dynamics in Vietnamese urban traffic, each vehicle class $c \in \mathcal{C}$ is assigned a Passenger Car Unit (PCU) equivalence factor $w_{\text{pcu}}(c)$.
-
-\begin{table}[htbp]
-\caption{PCU values for 5 vehicle classes}
-\centering
-\begin{tabular}{ll}
-\toprule
-Vehicle class & PCU  \\
-\midrule
-passenger     & 1    \\
-bus           & 2    \\
-truck         & 2.5  \\
-motorcycle    & 0.3  \\
-emergency     & 1    \\
-\bottomrule
-\end{tabular}
-\end{table}
+The intersection network consists of $N$ inbound approaches and $M$ internal circulatory ring segments. The signal controller offers $K$ selectable signal configurations, and traffic comprises $C = 5$ vehicle classes: passenger cars, motorcycles, buses, trucks, and emergency vehicles. According to the experiment description, $N=5$ and $K=31$: the five controlled approaches yield $2^5=32$ bitmask combinations, but the all-red (zero) bitmask is excluded, leaving 31 selectable configurations that include all-green; these are not mutually exclusive green phases. To represent differences in physical footprint in Vietnamese urban traffic, each vehicle class $c \in \mathcal{C}$ is assigned a Passenger Car Unit (PCU) equivalence factor $w_{\text{pcu}}(c)$, with values listed in Appendix~\ref{app:pcu}.
 
 \subsection{State Space}
 At each decision step $t$, which occurs every $\Delta t$ seconds, the centralized agent observes the normalized vector $\mathbf{s}_t \in [0,1]^D$, where $D=N(C+1)+M+K+1$:
@@ -33,17 +17,17 @@ For each inbound approach $i \in \{1,\dots,N\}$, the inbound feature block $\mat
 \end{align*}
 where $Q_{\max,c}$ is the queue saturation threshold for vehicle class $c$.
 
-The circulatory feature block $\mathbf{f}_{\text{circulatory}} \in \mathbb{R}^M$ contains the normalized average speed of each internal segment $j \in \{1,\dots,M\}$, where $V_{\text{limit}}$ is the design speed limit of the circulatory roadway. The phase configuration is represented by the one-hot vector $\mathbf{p}_t \in \{0,1\}^K$ for the active green signal group and the elapsed-phase ratio. These scalar features are defined as
+The circulatory feature block $\mathbf{f}_{\text{circulatory}} \in \mathbb{R}^M$ contains the normalized average speed of each internal segment $j \in \{1,\dots,M\}$, where $V_{\text{limit}}$ is the design speed limit of the circulatory roadway. The active signal configuration is represented by the one-hot vector $\mathbf{p}_t \in \{0,1\}^K$, together with the elapsed-green-time ratio. These scalar features are defined as
 \begin{align*}
 v_j &= \min\left(1.0,\frac{\overline{V}_{\text{ring},j}}{V_{\text{limit}}}\right),\\
 \tau_{\text{green}} &= \min\left(1.0,\frac{t_{\text{elapsed}}}{t_{\text{max\_green}}}\right).
 \end{align*}
 
 \subsection{Action Space}
-The action space $\mathcal{A}=\{0,1,\dots,K-1\}$ selects a green phase configuration. If the selected action $a_t$ matches the current phase $a_{t-1}$, that phase is held. A request to switch phases is suppressed while $t_{\text{elapsed}}<t_{\text{min\_green}}$; once the minimum green time is satisfied, the signal passes through a yellow clearance interval of duration $t_{\text{yellow}}$, followed by an optional all-red interval of duration $t_{\text{red}}$, before the target green phase $a_t$ is activated. This enforces safe state transitions, following standard traffic lights regulation.
+The action space $\mathcal{A}=\{0,1,\dots,K-1\}$ comprises the 31 nonempty bitmask configurations over the five controlled approaches, including all-green but excluding all-red. The controller's hold, minimum-green, and clearance behavior is described in Section~\ref{s:4}.
 
 \subsection{Reward Function}
-The objective is to maximize network throughput and prevent internal circulatory gridlock while ensuring smooth phase transitions. The scalar reward combines delay reduction, queue suppression, switching regularization, and deadlock avoidance:
+The objective is to maximize network throughput and prevent internal circulatory gridlock while ensuring smooth transitions between signal configurations. The scalar reward combines delay reduction, queue suppression, switching regularization, and deadlock avoidance:
 \begin{equation*}
 R_t=-w_{\text{wait}}\widetilde{W}_t-w_{\text{queue}}\widetilde{Q}_t-P^{\text{flicker}}_t-P_{\text{deadlock}}.
 \end{equation*}
@@ -54,7 +38,7 @@ The normalized PCU waiting delay $\widetilde{W}_t$ weights vehicle waiting times
 \widetilde{Q}_t &= \min\left(1.0, \frac{\sum_{i=1}^N \text{HaltingVehicles}_i}{\sum_{i=1}^N Q_{\max,i}}\right).
 \end{align*}
 
-Frequent phase changes are penalized using the exponentially decaying switching trace $F_t$, with decay factor $\lambda_f \in (0,1)$:
+Frequent changes in signal configuration are penalized using the exponentially decaying switching trace $F_t$, with decay factor $\lambda_f \in (0,1)$:
 \begin{align*}
 F_t &= \lambda_f F_{t-1}+\mathbb{I}(a_t \neq a_{t-1}),\\
 P^{\text{flicker}}_t &= w_{\text{flicker}}\frac{F_t}{(1-\lambda_f)^{-1}}.
